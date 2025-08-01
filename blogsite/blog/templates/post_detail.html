@@ -1,0 +1,65 @@
+{% load i18n %}
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }}</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义暗亮模式 CSS -->
+    <link href="{% static 'css/custom.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>{{ post.title }}</h1>
+        <p class="lead text-muted">{% trans "By" %} {{ post.author.username }} {% trans "on" %} {{ post.created_at }}</p>
+        <hr>
+        <div class="content">
+            <p>{{ post.content }}</p>
+        </div>
+        
+        <!-- Reaction Section -->
+        <div class="d-flex mb-3">
+            <form method="POST" action="{% url 'post_detail' post.pk %}" class="mr-2">
+                {% csrf_token %}
+                <button type="submit" name="reaction_type" value="like" class="btn btn-primary">👍 Like {{ post.likes_count }}</button>
+            </form>
+            <form method="POST" action="{% url 'post_detail' post.pk %}">
+                {% csrf_token %}
+                <button type="submit" name="reaction_type" value="dislike" class="btn btn-danger">👎 Dislike {{ post.dislikes_count }}</button>
+            </form>
+        </div>
+
+        <!-- Comments Section -->
+        <h4>{% trans "Comments" %} ({{ post.comment_set.count }})</h4>
+        <form method="POST" action="{% url 'post_detail' post.pk %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="comment">{% trans "Leave a Comment" %}</label>
+                <input type="text" class="form-control" id="comment" name="comment" maxlength="10" required>
+                <small class="form-text text-muted">{% trans "Max 10 characters" %}</small>
+            </div>
+            <button type="submit" class="btn btn-secondary">{% trans "Submit Comment" %}</button>
+        </form>
+
+        <!-- Show comments -->
+        <ul class="list-group mt-3">
+            {% for comment in comments %}
+                <li class="list-group-item">
+                    <strong>{{ comment.ip_address }}</strong>: {{ comment.content }}
+                </li>
+            {% endfor %}
+        </ul>
+
+        <a href="{% url 'home' %}" class="btn btn-secondary" style="background-color: rgb(174, 0, 255);">{% trans "Back to Home" %}</a>
+    </div>
+
+    <!-- 引入 Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

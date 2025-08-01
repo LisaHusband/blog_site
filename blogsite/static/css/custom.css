@@ -1,0 +1,37 @@
+/* 默认为浅色模式 */
+body {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* 暗色模式样式 */
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+/* 调整卡片和按钮样式 */
+body.dark-mode .card {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+body.dark-mode .btn {
+    background-color: #555555;
+    color: #ffffff;
+}
+
+body.dark-mode .btn:hover {
+    background-color: #444444;
+}
+
+/* 设置页面标题颜色 */
+body.dark-mode h1, body.dark-mode h5 {
+    color: #ffffff;
+}
+
+/* btn btn-secondary */
+.btn-secondary {
+    background-color: #0055ff;
+    color: #ffffff;
+}

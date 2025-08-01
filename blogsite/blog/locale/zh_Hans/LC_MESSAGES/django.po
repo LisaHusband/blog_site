@@ -1,0 +1,38 @@
+msgid "Blog Home"
+msgstr "博客首页"
+
+msgid "Welcome to the Blog"
+msgstr "欢迎来到博客"
+
+msgid "Read More"
+msgstr "阅读更多"
+
+msgid "By"
+msgstr "作者"
+
+msgid "on"
+msgstr "于"
+
+msgid "First"
+msgstr "首页"
+
+msgid "Previous"
+msgstr "上一页"
+
+msgid "Page"
+msgstr "页"
+
+msgid "of"
+msgstr "共"
+
+msgid "Next"
+msgstr "下一页"
+
+msgid "Last"
+msgstr "尾页"
+
+msgid "Back to Home"
+msgstr "返回首页"
+
+msgid "Toggle Dark Mode"
+msgstr "切换暗模式"

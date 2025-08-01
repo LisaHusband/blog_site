@@ -1,0 +1,38 @@
+msgid "Blog Home"
+msgstr "Blog Home"
+
+msgid "Welcome to the Blog"
+msgstr "Welcome to the Blog"
+
+msgid "Read More"
+msgstr "Read More"
+
+msgid "By"
+msgstr "By"
+
+msgid "on"
+msgstr "on"
+
+msgid "First"
+msgstr "First"
+
+msgid "Previous"
+msgstr "Previous"
+
+msgid "Page"
+msgstr "Page"
+
+msgid "of"
+msgstr "of"
+
+msgid "Next"
+msgstr "Next"
+
+msgid "Last"
+msgstr "Last"
+
+msgid "Back to Home"
+msgstr "Back to Home"
+
+msgid "Toggle Dark Mode"
+msgstr "Toggle Dark Mode"
